@@ -15,7 +15,7 @@
   margin-bottom: 20px;
   width: 100%;
   height: 40%;
-  background-image: url("img/pan-main.jpg");
+  background-image: url("img/banner2.jpg");
   background-size: cover;
   background-position: center center;
 }
@@ -285,6 +285,14 @@
 
 /*# sourceMappingURL=style.css.map */
 
+/* Textura tecnológica tenue y transparente para el fondo general */
+body {
+  background-color: #f7f9ff;
+  background-image: url("img/fondo-circuitos.svg");
+  background-repeat: repeat;
+  background-size: 720px 480px;
+}
+
 /* Contenedores tecnológicos: degradado azul-violeta con profundidad */
 #nosotros_contenedor1,
 #nosotros_contenedor2 {
@@ -393,6 +401,51 @@
   width: calc(100% - 24px);
   max-width: 1340px;
   margin-inline: auto;
+  background-color: transparent;
+  background-image: url("img/fondo-circuitos.svg");
+  background-repeat: repeat;
+  background-size: 720px 480px;
+}
+
+#navbarNav .navbar-nav {
+  align-items: center;
+  gap: 0.45rem;
+}
+
+#navbarNav .nav-link {
+  position: relative;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid rgba(77, 91, 176, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  color: #202b68;
+  font-weight: 600;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+#navbarNav .nav-link:hover,
+#navbarNav .nav-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: transparent;
+  background: linear-gradient(135deg, #385fd0, #6539a5);
+  color: #fff;
+  box-shadow: 0 7px 16px rgba(45, 55, 133, 0.25);
+}
+
+#navbarNav .nav-link:focus-visible {
+  outline: 3px solid rgba(73, 99, 204, 0.32);
+  outline-offset: 3px;
+}
+
+@media (max-width: 991px) {
+  #navbarNav .navbar-nav {
+    align-items: stretch;
+    padding: 0.75rem 0;
+  }
+
+  #navbarNav .nav-link {
+    text-align: center;
+  }
 }
 
 #nosotros_contenedor1,
