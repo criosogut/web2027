@@ -27,7 +27,7 @@ git status
 git add .
 git status
 git commit -m "update"
-git push origin CristianUpDate
+git push origin CRISTIAN
 
 
 ACTUALIZAR MAIN Y PabloUpdate
@@ -37,14 +37,4 @@ git pull origin main
 git merge CristianUpDate
 git push origin main
 -
-git switch main
-git branch --show-current
-git pull origin main
-git merge PabloUpDate
-git push origin main
 
-
-git switch PabloUpdate
-git pull origin PabloUpdate
-git merge main
-git push origin PabloUpdate
