@@ -1,15 +1,15 @@
-CREAR BRANCHES
+ACTUALIZAR ARCHIVOS EN EL BRANCH
 ########################################
-git switch main
-git pull origin main
+git status
+git add .
+git status
+git commit -m "update 17:34"
+git push origin CRISTIAN
 
-git switch -c PABLO
-git push -u origin PABLO
 
-git switch main
-git branch --show-current
-git switch -c CRISTIAN
-git push -u origin CRISTIAN
+
+
+
 
 
 VER BRANCH POSICIONADO
@@ -22,13 +22,7 @@ VER ARCHIVOS MODIFICADOS
 git status
 
 
-ACTUALIZAR ARCHIVOS EN EL BRANCH
-########################################
-git status
-git add .
-git status
-git commit -m "update 17:34"
-git push origin CRISTIAN
+
 
 
 ACTUALIZAR MAIN Y PabloUpdate
@@ -39,3 +33,17 @@ git merge CristianUpDate
 git push origin main
 -
 
+
+
+CREAR BRANCHES
+########################################
+git switch main
+git pull origin main
+
+git switch -c PABLO
+git push -u origin PABLO
+
+git switch main
+git branch --show-current
+git switch -c CRISTIAN
+git push -u origin CRISTIAN
