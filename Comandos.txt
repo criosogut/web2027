@@ -3,13 +3,14 @@ ACTUALIZAR ARCHIVOS EN EL BRANCH
 git status
 git add .
 git status
-git commit -m "update 17:40"
+git commit -m "update 17:45"
 git push origin CRISTIAN
 -
 -
 ACTUALIZAR MAIN
 ########################################
 git switch main
+git branch --show-current
 git pull origin main
 git merge CRISTIAN
 git push origin main
