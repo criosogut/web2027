@@ -1,4 +1,4 @@
-ACTUALIZAR BRANCHES
+CREAR BRANCHES
 ########################################
 git switch main
 git pull origin main
@@ -11,7 +11,6 @@ git switch -c CristianUpdate
 git push -u origin CristianUpdate
 
 
-
 VER BRANCH POSICIONADO
 ########################################
 git branch --show-current
@@ -22,10 +21,23 @@ VER ARCHIVOS MODIFICADOS
 git status
 
 
-
+ACTUALIZAR ARCHIVOS EN EL BRANCH
+########################################
 git status
 git add .
 git status
 git commit -m "update"
 git push origin CristianUpDate
 
+
+ACTUALIZAR MAIN Y PabloUpdate
+########################################
+git switch main
+git pull origin main
+git merge CristianUpDate
+git push origin main
+-
+git switch PabloUpdate
+git pull origin PabloUpdate
+git merge main
+git push origin PabloUpdate
