@@ -3,12 +3,12 @@ CREAR BRANCHES
 git switch main
 git pull origin main
 
-git switch -c PabloUpdate
-git push -u origin PabloUpdate
+git switch -c PABLO
+git push -u origin PABLO
 
 git switch main
-git switch -c CristianUpdate
-git push -u origin CristianUpdate
+git switch -c CRISTIAN
+git push -u origin CRISTIAN
 
 
 VER BRANCH POSICIONADO
@@ -37,6 +37,13 @@ git pull origin main
 git merge CristianUpDate
 git push origin main
 -
+git switch main
+git branch --show-current
+git pull origin main
+git merge PabloUpDate
+git push origin main
+
+
 git switch PabloUpdate
 git pull origin PabloUpdate
 git merge main
