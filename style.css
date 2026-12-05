@@ -1,28 +1,28 @@
 /* Tema universal: modifica estos valores para actualizar las secciones principales */
 :root {
-  --plantilla-fondo-seccion: linear-gradient(180deg, #f6fffd, #e8f6f3);
-  --plantilla-borde-seccion: 1px solid rgba(42, 151, 143, 0.34);
+  --plantilla-fondo-seccion: linear-gradient(180deg, #f8faff, #edf1ff);
+  --plantilla-borde-seccion: 1px solid rgba(133, 150, 255, 0.35);
   --plantilla-radio-seccion: 1.5rem;
-  --plantilla-sombra-seccion: 0 16px 36px rgba(13, 78, 78, 0.16);
-  --plantilla-fondo-tarjeta: linear-gradient(145deg, #073b4c 0%, #087e8b 55%, #159a8c 100%);
-  --plantilla-borde-tarjeta: 1px solid rgba(190, 244, 231, 0.45);
-  --plantilla-sombra-tarjeta: 0 10px 0 rgba(5, 55, 65, 0.3), 0 20px 32px rgba(4, 48, 57, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  --plantilla-color-titulo: #07565c;
-  --plantilla-color-descripcion: #327b7a;
+  --plantilla-sombra-seccion: 0 16px 36px rgba(25, 25, 90, 0.16);
+  --plantilla-fondo-tarjeta: linear-gradient(145deg, #101d4f 0%, #30317f 55%, #55338f 100%);
+  --plantilla-borde-tarjeta: 1px solid rgba(210, 213, 255, 0.45);
+  --plantilla-sombra-tarjeta: 0 10px 0 rgba(19, 24, 75, 0.28), 0 20px 32px rgba(10, 12, 48, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --plantilla-color-titulo: #253879;
+  --plantilla-color-descripcion: #394b91;
   --plantilla-color-tarjeta: #fff;
-  --plantilla-color-acento: #087e8b;
-  --plantilla-color-acento-oscuro: #07565c;
-  --plantilla-color-acento-claro: #d8f2ed;
-  --plantilla-color-enfoque: rgba(24, 167, 157, 0.42);
-  --plantilla-fondo-acento: linear-gradient(135deg, #087e8b, #159a8c);
-  --plantilla-fondo-acento-claro: linear-gradient(135deg, #d8f2ed, #e2f3e9);
-  --plantilla-borde-acento: rgba(8, 126, 139, 0.28);
-  --plantilla-sombra-acento: 0 8px 18px rgba(4, 48, 57, 0.28), 0 0 14px rgba(88, 204, 180, 0.25);
-  --plantilla-sombra-tarjeta-hover: 0 17px 0 rgba(5, 55, 65, 0.26), 0 27px 38px rgba(4, 48, 57, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  --plantilla-sombra-boton: 0 2px 0 rgba(8, 89, 99, 0.18), 0 4px 9px rgba(8, 89, 99, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --plantilla-sombra-avatar: 0 8px 20px rgba(4, 48, 57, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  --plantilla-sombra-formulario: 0 7px 16px rgba(4, 76, 81, 0.25);
-  --plantilla-borde-separador: rgba(190, 244, 231, 0.32);
+  --plantilla-color-acento: #385fd0;
+  --plantilla-color-acento-oscuro: #27377e;
+  --plantilla-color-acento-claro: #e8edff;
+  --plantilla-color-enfoque: rgba(181, 211, 255, 0.9);
+  --plantilla-fondo-acento: linear-gradient(135deg, #385fd0, #6539a5);
+  --plantilla-fondo-acento-claro: linear-gradient(135deg, #dce6ff, #eadbff);
+  --plantilla-borde-acento: rgba(90, 104, 193, 0.3);
+  --plantilla-sombra-acento: 0 8px 18px rgba(12, 20, 73, 0.32), 0 0 14px rgba(129, 191, 255, 0.24);
+  --plantilla-sombra-tarjeta-hover: 0 17px 0 rgba(19, 24, 75, 0.32), 0 27px 38px rgba(10, 12, 48, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --plantilla-sombra-boton: 0 2px 0 rgba(80, 91, 170, 0.2), 0 4px 9px rgba(45, 55, 133, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --plantilla-sombra-avatar: 0 8px 20px rgba(11, 18, 63, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --plantilla-sombra-formulario: 0 7px 16px rgba(45, 55, 133, 0.25);
+  --plantilla-borde-separador: rgba(220, 226, 255, 0.24);
 }
 
 /*CONTENEDORES*/
