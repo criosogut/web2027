@@ -1,12 +1,19 @@
-ACTUALIZAR ARCHIVOS EN EL BRANCH
+ACTUALIZAR RAMA MAIN
 ########################################
+git branch --show-current
 git status
 git add .
 git status
-git commit -m "update 17:45"
-git push origin CRISTIAN
+git commit -m "update"
+git push origin main
 -
--
+PASAR DATOS DE RAMA MAIN A CRISTIAN
+########################################
+git switch cristian
+git pull origin cristian
+git merge main
+
+
 ACTUALIZAR MAIN
 ########################################
 git switch main
