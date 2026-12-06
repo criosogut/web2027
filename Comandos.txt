@@ -11,6 +11,48 @@ git commit los guarda en main local.
 git push origin main los sube a GitHub, a la rama main.
 
 
+COPIAR ARCHIVOS DE MAIN EN UNA NUEVA RAMA CRISTIAN
+########################################
+git switch -c cristian
+git push -u origin cristian
+-
+git switch -c cristian: crea la rama cristian desde la rama actual (main) y te cambia a ella. Por eso cristian empieza con el mismo contenido y los mismos cambios confirmados que tiene main.
+git push -u origin cristian: publica la rama cristian en GitHub. -u la vincula con la rama remota para que, en adelante, puedas usar simplemente git push y git pull desde cristian.
+-
+git push envía tus commits locales a GitHub. Por ejemplo, git push origin cristian sube la rama local cristian a la rama cristian en GitHub.
+git pull trae los commits nuevos desde GitHub y los integra en la rama local en la que estás. Por ejemplo, git pull origin main actualiza tu rama local con los cambios de main en GitHub.
+En resumen: push = subir; pull = traer e integrar.
+
+
+ACTUALIZAR LA RAMA EXISTENTE CRISTIAN
+########################################
+git status
+git add .
+git commit -m "Describe tus cambios"
+git push
+-
+git status: revisa qué archivos modificaste.
+git add .: prepara los cambios para guardarlos en el commit.
+git commit -m "Describe tus cambios": guarda los cambios en tu rama cristian local.
+git push: sube esos commits a GitHub en la rama cristian.
+El último comando funciona sin indicar origin cristian porque antes vinculaste la rama con git push -u origin cristian.
+
+
+TRANSFERIR ARCHIVOS DE LA RAMA CRISTIAN A LA RAMA MAIN
+########################################
+git switch main
+git pull origin main
+git merge cristian
+git push origin main
+-
+git switch main: cambia a la rama main.
+git pull origin main: actualiza tu main local con lo último de GitHub.
+git merge cristian: incorpora a main los commits de cristian.
+git push origin main: sube main actualizado a GitHub.
+
+
+
+
 
 
 
