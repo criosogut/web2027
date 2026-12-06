@@ -15,12 +15,12 @@ function enviarRespuestaAutomatica($email, $name) {
         $mail->CharSet = 'UTF-8';                       // se habilita signos UTF-8
         $mail->Host       = 'smtp.gmail.com';           //Set the SMTP server to send through
         $mail->SMTPAuth   = true;                       //Enable SMTP authentication
-        $mail->Username   = 'criosoguttest@gmail.com';  //SMTP username
-        $mail->Password   = 'aleumyagctlojxhk';         // se habilita contraseña de aplicacion en gmail, contraseña temporal SMTP correoSMTPcontacto, no utilizar contraseña de acceso de gmail
+        $mail->Username   = 'CORREO';  //SMTP username
+        $mail->Password   = 'PASS';         // se habilita contraseña de aplicacion en gmail, contraseña temporal SMTP correoSMTPcontacto, no utilizar contraseña de acceso de gmail
         $mail->SMTPSecure = 'tls';                      //Enable implicit TLS encryption
         $mail->Port       = 587;                        //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
         //Recipients
-        $mail->setFrom('criosoguttest@gmail.com', 'Cotizacion');
+        $mail->setFrom('CORREO', 'Cotizacion');
         $mail->addAddress($email, $name);
         //Content
         $mail->isHTML(true); 
@@ -52,13 +52,13 @@ try {
     $mail->CharSet = 'UTF-8';                       // se habilita signos UTF-8
     $mail->Host       = 'smtp.gmail.com';           //Set the SMTP server to send through
     $mail->SMTPAuth   = true;                       //Enable SMTP authentication
-    $mail->Username   = 'criosoguttest@gmail.com';  //SMTP username
-    $mail->Password   = 'aleumyagctlojxhk';         // se habilita contraseña de aplicacion en gmail, contraseña temporal SMTP correoSMTPcontacto, no utilizar contraseña de acceso de gmail
+    $mail->Username   = 'CORREO';  //SMTP username
+    $mail->Password   = 'PASS';         // se habilita contraseña de aplicacion en gmail, contraseña temporal SMTP correoSMTPcontacto, no utilizar contraseña de acceso de gmail
     $mail->SMTPSecure = 'tls';                      //Enable implicit TLS encryption
     $mail->Port       = 587;                        //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
     //Recipients
-    $mail->setFrom('criosoguttest@gmail.com', 'Cotizacion');
-    $mail->addAddress('criosoguttest@gmail.com');   //Add a recipient
+    $mail->setFrom('CORREO', 'Cotizacion');
+    $mail->addAddress('CORREO');   //Add a recipient
     //Reply to (Respuesta automática)
     $replyEmail = $_POST['email'];
     $replyName = $_POST['name'];
