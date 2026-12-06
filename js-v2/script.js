@@ -128,17 +128,6 @@ new grid3D( document.getElementById( 'portfolio' ) );
 });
 
 
-$(function() {
-  $(document).click(function (event) {
-    $('.navbar-collapse').collapse('hide');
-  });
-
-  $('.navbar-nav li a').on('click', function(){
-      $('.navbar-collapse').collapse('hide');
-  });
-
-});
-
 /* ----------------------------------------------------------- */
 /*   Contact form
 /* ----------------------------------------------------------- */
