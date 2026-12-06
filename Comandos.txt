@@ -2,13 +2,20 @@ ACTUALIZAR RAMA MAIN
 ########################################
 git status
 git add .
-git commit -m "Describe tus cambios"
+git commit -m "update"
 git push origin main
 -
 git status muestra qué archivos cambiaron.
 git add . prepara los cambios para incluirlos.
 git commit los guarda en main local.
 git push origin main los sube a GitHub, a la rama main.
+
+
+
+
+
+
+
 
 
 ACTUALIZAR RAMA MAIN
