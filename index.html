@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tecnología San Felipe | Soporte e informática</title>
     <!--CSS VERSION1-->
-    <link rel="stylesheet" href="style.css?v=navbar-close-3">
+    <link rel="stylesheet" href="style.css?v=modal-overlay-4">
     <!--CSS VERSION2-->
     <link rel="stylesheet" href="css-v2/stylev2.css">
     <link rel="stylesheet" href="css-v2/bootstrap.min.css">
@@ -61,11 +61,32 @@
                   <li class="nav-item">
                     <a class="nav-link" href="#contenedor_contacto">Contacto</a>
                   </li>
+                  <li class="nav-item nav-item-intranet">
+                    <button class="nav-link intranet-trigger" id="intranet-open" type="button" aria-label="Abrir acceso a la intranet" title="Intranet" aria-haspopup="dialog" aria-controls="intranet-login"><i class="fas fa-user-lock" aria-hidden="true"></i></button>
+                  </li>
                 </ul>
               </div>
           </div>
         </nav>
       </header>
+      <div class="intranet-overlay" id="intranet-login" aria-hidden="true">
+        <section class="intranet-login-card" role="dialog" aria-modal="true" aria-labelledby="intranet-title">
+          <button class="intranet-close" id="intranet-close" type="button" aria-label="Cerrar inicio de sesión">&times;</button>
+          <div class="intranet-mark">TSF</div>
+          <p class="intranet-eyebrow">ÁREA PRIVADA</p>
+          <h2 id="intranet-title">Acceso a la intranet</h2>
+          <p class="intranet-intro">Ingresa tus credenciales para continuar al portal interno.</p>
+          <form action="auth/login.php" method="post" class="intranet-form">
+            <label for="intranet-user">Usuario</label>
+            <input id="intranet-user" name="username" type="text" autocomplete="username" required>
+            <label for="intranet-pass">Contraseña</label>
+            <input id="intranet-pass" name="password" type="password" autocomplete="current-password" required>
+            <p class="intranet-error" id="intranet-error" role="alert" hidden>Usuario o contraseña incorrectos.</p>
+            <button class="intranet-submit" type="submit">Ingresar <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="intranet-security"><span aria-hidden="true">●</span> Conexión protegida por sesión segura</p>
+        </section>
+      </div>
       <!--INICIO CONTENEDOR-PRINCIPAL-MAIN-->
       <main>
         <div id="contenedor_principal_background" class="container-fluid card bg-light animate__animated animate__bounce">
@@ -543,6 +564,36 @@
       });
     }());
   </script>
+  <script>
+    (function () {
+      var overlay = document.getElementById('intranet-login');
+      var openButton = document.getElementById('intranet-open');
+      var closeButton = document.getElementById('intranet-close');
+      if (!overlay || !openButton || !closeButton) return;
+      var previousFocus;
+      function openLogin() {
+        previousFocus = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('intranet-lock-scroll');
+        document.getElementById('intranet-user').focus();
+      }
+      function closeLogin() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('intranet-lock-scroll');
+        if (previousFocus) previousFocus.focus();
+      }
+      openButton.addEventListener('click', openLogin);
+      closeButton.addEventListener('click', closeLogin);
+      overlay.addEventListener('click', function (event) { if (event.target === overlay) closeLogin(); });
+      document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeLogin(); });
+      if (new URLSearchParams(window.location.search).get('login') === 'error') {
+        document.getElementById('intranet-error').hidden = false;
+        openLogin();
+      }
+    }());
+  </script>
   <script src="https://kit.fontawesome.com/613afe0013.js" crossorigin="anonymous"></script>
   <script src="./js-v2/jquery.min.js"></script>
   <script src="./js-v2/modernizr.custom.js"></script>
@@ -551,6 +602,78 @@
   <script src="./js-v2/helper.js"></script> 
   <script src="./js-v2/grid3d.js"></script>
   <script src="./js-v2/script.js?v=navbar-collapse-2"></script>
+  <script>
+    (function () {
+      var toggles = document.querySelectorAll('.modal-toggle');
+      if (!toggles.length) return;
+      var overlays = [];
+      var activeTrigger = null;
+
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest('.boton-modal label');
+        if (trigger) {
+          event.preventDefault();
+          var toggle = document.getElementById(trigger.htmlFor);
+          if (!toggle) return;
+          activeTrigger = trigger;
+          if (!toggle.checked) {
+            toggle.checked = true;
+            toggle.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+      }, true);
+
+      toggles.forEach(function (toggle) {
+        var card = toggle.parentElement;
+        var overlay = card && card.querySelector('.container-modal');
+        if (!overlay) return;
+        document.body.appendChild(overlay);
+        var content = overlay.querySelector('.content-modal');
+        if (content) content.setAttribute('tabindex', '-1');
+        overlays.push({ toggle: toggle, overlay: overlay, content: content });
+
+        toggle.addEventListener('change', function () {
+          overlay.classList.toggle('is-open', toggle.checked);
+          document.documentElement.classList.toggle('modal-scroll-locked', toggle.checked);
+          document.body.classList.toggle('modal-scroll-locked', toggle.checked);
+          if (toggle.checked && content) {
+            content.focus({ preventScroll: true });
+          } else if (activeTrigger) {
+            activeTrigger.focus({ preventScroll: true });
+            activeTrigger = null;
+          }
+        });
+      });
+
+      function hasOpenModal() {
+        return overlays.some(function (item) { return item.toggle.checked; });
+      }
+
+      function blockBackgroundScroll(event) {
+        if (!hasOpenModal()) return;
+        if (!event.target.closest || !event.target.closest('.container-modal .content-modal')) {
+          event.preventDefault();
+        }
+      }
+
+      document.addEventListener('wheel', blockBackgroundScroll, { capture: true, passive: false });
+      document.addEventListener('touchmove', blockBackgroundScroll, { capture: true, passive: false });
+
+      document.addEventListener('keydown', function (event) {
+        if (!hasOpenModal()) return;
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(event.key) !== -1 &&
+            (!event.target.closest || !event.target.closest('.container-modal .content-modal'))) {
+          event.preventDefault();
+        }
+        if (event.key !== 'Escape') return;
+        var current = overlays.find(function (item) { return item.toggle.checked; });
+        if (current) {
+          current.toggle.checked = false;
+          current.toggle.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    }());
+  </script>
   <!--FIN BODY-->
   </body>
 </html>
