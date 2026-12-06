@@ -28,7 +28,7 @@ ACTUALIZAR LA RAMA EXISTENTE CRISTIAN
 ########################################
 git status
 git add .
-git commit -m "Describe tus cambios"
+git commit -m "update"
 git push
 -
 git status: revisa qué archivos modificaste.
@@ -51,62 +51,6 @@ git merge cristian: incorpora a main los commits de cristian.
 git push origin main: sube main actualizado a GitHub.
 
 
-
-
-
-
-
-
-
-
-
-ACTUALIZAR RAMA MAIN
-########################################
-git branch --show-current
-git status
-git add .
-git status
-git commit -m "update"
-git push origin main
--
-PASAR DATOS DE RAMA MAIN A CRISTIAN
-########################################
-git switch cristian
-git pull origin cristian
-git merge main
-
-
-ACTUALIZAR MAIN
-########################################
-git switch main
-git branch --show-current
-git pull origin main
-git merge CRISTIAN
-git push origin main
-
-
-ACTUALIZAR MAIN2
-########################################
-git switch main
-git branch --show-current
-git pull origin main
-git merge cristian-body_azul-violeta
-git push origin main
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 VER BRANCH POSICIONADO
 ########################################
 git branch --show-current
@@ -116,33 +60,3 @@ VER ARCHIVOS MODIFICADOS
 ########################################
 git status
 
-
-
-
-
-
-
-
-
-
-CREAR BRANCHES
-########################################
-git switch main
-git pull origin main
-
-git switch -c PABLO
-git push -u origin PABLO
-
-git switch main
-git branch --show-current
-git switch -c CRISTIAN
-git push -u origin CRISTIAN
-
-
-ACTUALIZAR RAMAS
-#############################################
-git switch -c cristian-body_verde-azul
-git push -u origin cristian-body_verde-azul
--
-git switch -c cristian-body_azul-violeta
-git push -u origin cristian-body_azul-violeta
